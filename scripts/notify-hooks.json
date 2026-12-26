@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE/.claude/hooks/notify.ps1\" -Title \"Claude Code: Needs approval\" -Message \"A tool call is waiting for your Yes/No.\""
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE/.claude/hooks/notify.ps1\" -Title \"Claude Code: Waiting\" -Message \"Claude needs your input.\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE/.claude/hooks/notify.ps1\" -Title \"Claude Code: Done\" -Message \"Turn finished.\""
+          }
+        ]
+      }
+    ]
+  }
+}
