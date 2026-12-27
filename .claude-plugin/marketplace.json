@@ -1,0 +1,15 @@
+{
+  "name": "deskanvil",
+  "owner": {
+    "name": "Desk Anvil",
+    "email": "hello@deskanvil.com"
+  },
+  "description": "Small free Claude Code plugins for Windows 11 by Desk Anvil",
+  "plugins": [
+    {
+      "name": "deskanvil-windows-alerts",
+      "source": "./plugins/deskanvil-windows-alerts",
+      "description": "Windows 11 notifications when Claude Code has been waiting for you"
+    }
+  ]
+}

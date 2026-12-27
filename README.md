@@ -6,7 +6,7 @@ Short fixes for problems that keep coming up with Claude Code and Codex on Windo
 
 The [scripts](#the-scripts) are short, and each one says at the top what it does and how to undo it. Commands with `.\scripts\` in them run from the folder of this repository.
 
-Last updated December 26, 2026. Both tools change often. If their own docs say something newer, trust the docs.
+Last updated December 27, 2026. Both tools change often. If their own docs say something newer, trust the docs.
 
 **Claude Code**
 
@@ -57,7 +57,15 @@ Full guide: [Can't paste a screenshot in Claude Code on Windows? 3 ways](https:/
 
 ### Get a notification when Claude Code is waiting or done
 
-Claude Code can run a small script when it needs your approval, waits for your input or finishes. This one shows a normal Windows 11 notification and needs no extra module.
+**The short way:** install our free plugin. In Claude Code 2.1.275 or later:
+
+```
+/plugin install deskanvil-windows-alerts --marketplace deskanvil/claude-code-windows-fixes
+```
+
+You get a normal Windows 11 notification when a permission question has been waiting for about 6 seconds, when Claude finished a minute ago and you haven't typed since, and when your usage limit is back. What it runs and how to turn things off: [plugin page](plugins/deskanvil-windows-alerts/README.md).
+
+**By hand:** Claude Code can run a small script when it needs your approval, waits for your input or finishes. This one shows a normal Windows 11 notification and needs no extra module. Use one of the two ways, not both.
 
 1. Back up your settings, in PowerShell:
 

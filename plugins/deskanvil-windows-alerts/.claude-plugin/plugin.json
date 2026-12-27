@@ -1,0 +1,38 @@
+{
+  "name": "deskanvil-windows-alerts",
+  "displayName": "Desk Anvil Windows Alerts",
+  "version": "1.0.0",
+  "description": "Shows a Windows 11 notification when Claude Code has been waiting for you: a permission question, a finished answer, or a usage limit that is back. No extra modules, no network.",
+  "author": {
+    "name": "Desk Anvil",
+    "email": "hello@deskanvil.com",
+    "url": "https://deskanvil.com/"
+  },
+  "homepage": "https://github.com/deskanvil/claude-code-windows-fixes/tree/main/plugins/deskanvil-windows-alerts",
+  "repository": "https://github.com/deskanvil/claude-code-windows-fixes",
+  "license": "MIT",
+  "keywords": [
+    "windows",
+    "notifications",
+    "toast",
+    "hooks",
+    "alerts"
+  ],
+  "userConfig": {
+    "sound": {
+      "type": "boolean",
+      "title": "Play a sound",
+      "description": "Play the normal Windows notification sound with each alert.",
+      "default": true
+    },
+    "finished": {
+      "type": "boolean",
+      "title": "Alert when Claude has finished",
+      "description": "Also alert you about a minute after Claude finished, if you have not typed since.",
+      "default": true
+    }
+  },
+  "network": {
+    "hosts": []
+  }
+}
