@@ -33,7 +33,7 @@ You can also call it yourself: `/deskanvil-windows-fixes:windows-fixes`
 - The 5-hour limit after a break
 - Codex: old limit message, notification sound, Chrome extension error
 
-The skill tells Claude to ask before it changes a settings file, and to make a backup first.
+The skill only explains. It tells Claude not to change your settings or files: you get the answer and decide yourself.
 
 ## Privacy
 

@@ -11,18 +11,17 @@ Last checked: December 29, 2026. Both tools change often. If their own docs or c
 
 1. Match the user's problem to one section below. If none fits, say so and troubleshoot normally. Don't force a match.
 2. Give the short answer first.
-3. Commands that only read may be run to find the cause. Before you change a settings file, show the change, make a backup copy next to the file, and ask.
-4. Say how to undo each change.
-5. Each section ends with the page it comes from. Give that link only if the user wants more detail.
+3. This skill only explains. You may run the read-only commands below to find the cause. Don't change settings, files or programs because of this skill: tell the user which setting it is and let them change it.
+4. Everything you need is on this page. The links are further reading for the user, don't fetch them.
 
 ## A screenshot won't paste
 
 - In Claude Code and in Codex CLI, press **Alt+V**, not Ctrl+V. Windows Terminal keeps Ctrl+V for pasting text. In Claude Code, `[Image #1]` appears when it worked.
 - If Alt+V does nothing, skip the clipboard and give the path of the image file in the prompt.
-- Copy the path of the newest saved screenshot:
+- Show the path of the newest saved screenshot:
 
 ```powershell
-Get-ChildItem (Join-Path ([Environment]::GetFolderPath('MyPictures')) 'Screenshots') -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName | Set-Clipboard
+Get-ChildItem (Join-Path ([Environment]::GetFolderPath('MyPictures')) 'Screenshots') -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
 ```
 
 - "No image found in clipboard": one user fixed it by starting `claude` in a normal folder instead of `C:\Windows\System32`.
@@ -32,8 +31,8 @@ Source: https://deskanvil.com/fixes/paste-screenshot-claude-code-windows/
 
 ## A hook fails or never runs
 
-- `exit code 126` or `Is a directory`: hooks often run through Git Bash, even when Claude Code was started from PowerShell. Bash mangles backslashes, spaces in paths and variables such as `$_`. Put the code in a `.ps1` file, set `"shell": "powershell"` on the hook and call the file with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File`.
-- A `Stop` hook never runs: remove `matcher` from it. On one Windows 11 PC, a `matcher` on `Stop` made Claude Code skip the hook without a message.
+- `exit code 126` or `Is a directory`: hooks often run through Git Bash, even when Claude Code was started from PowerShell. Bash mangles backslashes, spaces in paths and variables such as `$_`. What helps: code in its own file instead of inline, and `"shell": "powershell"` on the hook. The guide has a full example.
+- A `Stop` hook never runs: look for a `matcher` on it. On one Windows 11 PC, a `matcher` on `Stop` made Claude Code skip the hook without a message.
 - The hook is a `.sh` file: save it with LF line endings, not CRLF.
 - A missing comma in `settings.json` makes Claude Code ignore the whole file. Check that the JSON is valid.
 
@@ -45,11 +44,9 @@ Part of this is an open problem in Claude Code, so no single setting stops all o
 
 | Started by | Likely source | What to try |
 |---|---|---|
-| `claude.exe` | Claude Code, a hook, the status line or an MCP server | Switch off one thing at a time: MCP servers in `/mcp`, then hooks and status line with `"disableAllHooks": true` |
+| `claude.exe` | Claude Code, a hook, the status line or an MCP server | The user can switch off one MCP server at a time in `/mcp` and see when it stops |
 | `Code.exe`, no `claude.exe` | VS Code or an extension | Update the Claude Code extension. A fix came in 2.1.271 |
 | `svchost.exe` first, neither `claude.exe` nor `WindowsTerminal.exe` | Usually a scheduled task | Look for it in Task Scheduler |
-
-`disableAllHooks` also switches off hooks that protect the user. Use it only as a short test and turn it back.
 
 Source: https://deskanvil.com/fixes/claude-code-terminal-windows-popping-up/
 
@@ -57,7 +54,7 @@ Source: https://deskanvil.com/fixes/claude-code-terminal-windows-popping-up/
 
 This one is for the user, not for you. The file holds account details, so don't open, copy or print it.
 
-Tell the user not to choose reset yet: Claude Code keeps only the five newest backups, and the guide shows how to save them first and put one back by hand. If the message is gone afterwards, `claude update` helps: since 2.1.332, the file is no longer reported as corrupted just because another session is saving it.
+Tell the user not to choose reset yet: Claude Code keeps only the five newest backups, and the guide shows how to save them first and put one back by hand. Since Claude Code 2.1.332, the file is no longer reported as corrupted just because another session is saving it.
 
 Guide for the user: https://deskanvil.com/fixes/claude-json-corrupted-multiple-sessions/
 
@@ -70,8 +67,8 @@ Guide for the user: https://deskanvil.com/fixes/claude-json-corrupted-multiple-s
 Get-Process claude -ErrorAction SilentlyContinue | Where-Object { $_.PrivateMemorySize64 -gt 50MB } | Sort-Object StartTime | Select-Object Id, StartTime, @{ n = 'Committed (MB)'; e = { [math]::Round($_.PrivateMemorySize64 / 1MB) } }
 ```
 
-- Close one without losing the chat: `/exit`, later `claude --resume` in the same folder. Never end a session for the user.
-- Older than 2.1.340: update. The changelog lists about a quarter less memory per session on Windows.
+- The user can close one without losing the chat: `/exit`, later `claude --resume` in the same folder. Never end a session for the user.
+- Since 2.1.340 it is less: the changelog lists about a quarter less memory per session on Windows.
 
 Source: https://deskanvil.com/fixes/claude-code-memory-usage-windows/
 
@@ -111,22 +108,12 @@ Source: https://deskanvil.com/fixes/codex-limit-reached-after-reset/
 Muting the app in the volume mixer doesn't work. Users found that a hidden PowerShell plays the sound.
 
 - Desktop app: **Settings > General > Notifications > Notification sound > None**. The setting came with version 26.917.
-- Terminal: in `%USERPROFILE%\.codex\config.toml`, set `notifications = false` under `[tui]`. If `[tui]` is already there, use that one, never add a second. Undo: `true`.
+- Terminal: the setting is `notifications` under `[tui]` in Codex's `config.toml`. The guide shows the user how to switch it off and back on.
 
 Source: https://deskanvil.com/fixes/codex-notification-sound-windows/
 
 ## Codex Chrome extension: "missing required path resourcesPath"
 
-After an app update, two files can still point to the old version's folder. Reinstalling doesn't clear that.
+After an app update, two files can still point to the old version's folder. Reinstalling doesn't clear that. The user has to correct the folder by hand, this is not one for you.
 
-1. Find the installed folder:
-
-```powershell
-Join-Path (Get-AppxPackage -Name 'OpenAI.Codex').InstallLocation 'app\resources'
-```
-
-2. Back up `%USERPROFILE%\.codex\chrome-native-hosts-v2.json` and `%LOCALAPPDATA%\OpenAI\Codex\chrome-native-hosts-v2.json`.
-3. In both, change only the value of `resourcesPath` to that folder. In JSON, every backslash is written twice.
-4. Open the side panel in Chrome again. If the error is still there, restart the Codex app.
-
-Source: https://deskanvil.com/fixes/codex-chrome-resourcespath/
+Guide for the user: https://deskanvil.com/fixes/codex-chrome-resourcespath/
