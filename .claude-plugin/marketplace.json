@@ -10,6 +10,11 @@
       "name": "deskanvil-windows-alerts",
       "source": "./plugins/deskanvil-windows-alerts",
       "description": "Windows 11 notifications when Claude Code has been waiting for you"
+    },
+    {
+      "name": "deskanvil-windows-fixes",
+      "source": "./plugins/deskanvil-windows-fixes",
+      "description": "Teaches Claude the known fixes for Claude Code and Codex problems on Windows 11. Text only"
     }
   ]
 }
