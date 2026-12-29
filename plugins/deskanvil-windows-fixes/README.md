@@ -37,7 +37,7 @@ The skill tells Claude to ask before it changes a settings file, and to make a b
 
 ## Privacy
 
-The plugin collects nothing and sends nothing anywhere. It only adds text that Claude reads.
+The plugin collects nothing, stores nothing and sends nothing to us or anyone else. It only adds text that Claude reads. The conversation itself runs through Claude Code as usual, under Anthropic's own privacy terms.
 
 ## Remove
 

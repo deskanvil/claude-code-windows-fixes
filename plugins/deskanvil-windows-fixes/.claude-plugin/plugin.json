@@ -12,6 +12,7 @@
   "repository": "https://github.com/deskanvil/claude-code-windows-fixes",
   "documentationUrl": "https://deskanvil.com/fixes/",
   "supportUrl": "https://github.com/deskanvil/claude-code-windows-fixes/issues",
+  "privacyPolicyUrl": "https://github.com/deskanvil/claude-code-windows-fixes/blob/main/plugins/deskanvil-windows-fixes/README.md#privacy",
   "license": "MIT",
   "keywords": ["windows", "windows-11", "powershell", "troubleshooting", "codex"]
 }
