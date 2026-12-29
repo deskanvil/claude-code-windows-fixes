@@ -1,6 +1,6 @@
 ---
 name: windows-fixes
-description: Known fixes for Claude Code and Codex problems on Windows 11. Use when the user is on Windows and a screenshot won't paste, a hook fails with exit code 126 or never runs, black terminal windows keep popping up, ".claude.json is corrupted" appears, sessions use a lot of memory, they can't tell which session is waiting, the 5-hour limit drains after a break, Codex still says "You've hit your usage limit" after a reset, the Codex notification sound won't stop, or the Codex Chrome extension reports a missing resourcesPath.
+description: Known fixes for Claude Code and Codex problems on Windows 11. Use when the user is on Windows and a screenshot won't paste, a hook fails with exit code 126 or never runs, black terminal windows keep popping up, Claude Code says its configuration file is corrupted, sessions use a lot of memory, they can't tell which session is waiting, the 5-hour limit drains after a break, Codex still says "You've hit your usage limit" after a reset, the Codex notification sound won't stop, or the Codex Chrome extension reports a missing resourcesPath.
 ---
 
 # Windows fixes for Claude Code and Codex
@@ -53,19 +53,13 @@ Part of this is an open problem in Claude Code, so no single setting stops all o
 
 Source: https://deskanvil.com/fixes/claude-code-terminal-windows-popping-up/
 
-## ".claude.json is corrupted"
+## Claude Code says its configuration file is corrupted
 
-Don't choose reset yet. Claude Code keeps only the five newest backups, so save them first.
+This one is for the user, not for you. The file holds account details, so don't open, copy or print it.
 
-1. Close all other Claude Code sessions: terminals, VS Code, the desktop app.
-2. Copy `%USERPROFILE%\.claude.json` and the folder `%USERPROFILE%\.claude\backups` to a new folder, for example `%USERPROFILE%\claude-json-rescue`.
-3. Pick the newest `.claude.json.backup` file that starts with `{`, ends with `}` and is about as big as the others.
-4. With the user's OK, copy it over `%USERPROFILE%\.claude.json`.
-5. Start one session. If the message is gone, run `claude update`. Since 2.1.332, Claude Code no longer reports the file as corrupted just because another session is saving it.
+Tell the user not to choose reset yet: Claude Code keeps only the five newest backups, and the guide shows how to save them first and put one back by hand. If the message is gone afterwards, `claude update` helps: since 2.1.332, the file is no longer reported as corrupted just because another session is saving it.
 
-These files contain account details. Don't print their contents. Tell the user to delete the rescue folder once everything works. To undo, copy the broken file back from it.
-
-Source: https://deskanvil.com/fixes/claude-json-corrupted-multiple-sessions/
+Guide for the user: https://deskanvil.com/fixes/claude-json-corrupted-multiple-sessions/
 
 ## Sessions use a lot of memory
 

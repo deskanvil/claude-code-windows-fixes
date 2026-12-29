@@ -27,7 +27,7 @@ You can also call it yourself: `/deskanvil-windows-fixes:windows-fixes`
 - Screenshots that won't paste
 - Hooks that fail or never run
 - Black terminal windows that keep popping up
-- ".claude.json is corrupted"
+- A corrupted configuration file: Claude points you to the guide and leaves the file alone, because it holds your account details
 - Memory use with many open sessions
 - Which session is waiting for you
 - The 5-hour limit after a break
