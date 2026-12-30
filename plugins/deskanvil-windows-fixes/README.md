@@ -2,15 +2,7 @@
 
 A free Claude Code plugin that teaches Claude the known fixes for Claude Code and Codex problems on Windows 11.
 
-It is one skill, plain text. No scripts, no hooks, no MCP server, nothing that runs by itself.
-
-## Install
-
-In Claude Code 2.1.275 or later:
-
-```
-/plugin install deskanvil-windows-fixes --marketplace deskanvil/claude-code-windows-fixes
-```
+It is one page of plain text. Nothing in it runs by itself. Each answer links to a guide with the exact steps.
 
 ## Use
 
@@ -19,8 +11,6 @@ Describe the problem in your own words. Claude picks the skill when it fits. Thr
 - "I can't paste a screenshot into Claude Code"
 - "My hook fails with exit code 126"
 - "Codex still says I hit my limit, but it reset an hour ago"
-
-You can also call it yourself: `/deskanvil-windows-fixes:windows-fixes`
 
 ## What it covers
 
@@ -33,17 +23,11 @@ You can also call it yourself: `/deskanvil-windows-fixes:windows-fixes`
 - The 5-hour limit after a break
 - Codex: old limit message, notification sound, Chrome extension error
 
-The skill only explains. It tells Claude not to change your settings or files: you get the answer and decide yourself.
+It only explains. It tells Claude not to change anything on your PC: you get the answer and decide yourself.
 
 ## Privacy
 
 The plugin collects nothing, stores nothing and sends nothing to us or anyone else. It only adds text that Claude reads. The conversation itself runs through Claude Code as usual, under Anthropic's own privacy terms.
-
-## Remove
-
-```
-/plugin uninstall deskanvil-windows-fixes
-```
 
 ## Help
 

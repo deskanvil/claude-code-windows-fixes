@@ -1,8 +1,8 @@
 {
   "name": "deskanvil-windows-fixes",
   "displayName": "Desk Anvil Windows Fixes",
-  "version": "1.0.2",
-  "description": "Teaches Claude the known fixes for Claude Code and Codex problems on Windows 11: screenshots that don't paste, hooks that fail, popping terminal windows, memory and usage limits. Text only, no scripts.",
+  "version": "1.0.3",
+  "description": "Teaches Claude the known fixes for Claude Code and Codex problems on Windows 11: screenshots that don't paste, hooks that fail, popping terminal windows, memory and usage limits. Plain text only.",
   "author": {
     "name": "Desk Anvil",
     "email": "hello@deskanvil.com",
@@ -14,5 +14,5 @@
   "supportUrl": "https://github.com/deskanvil/claude-code-windows-fixes/issues",
   "privacyPolicyUrl": "https://github.com/deskanvil/claude-code-windows-fixes/blob/main/plugins/deskanvil-windows-fixes/README.md#privacy",
   "license": "MIT",
-  "keywords": ["windows", "windows-11", "powershell", "troubleshooting", "codex"]
+  "keywords": ["windows", "windows-11", "troubleshooting", "codex"]
 }

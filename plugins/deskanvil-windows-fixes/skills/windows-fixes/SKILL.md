@@ -1,119 +1,102 @@
 ---
 name: windows-fixes
-description: Known fixes for Claude Code and Codex problems on Windows 11. Use when the user is on Windows and a screenshot won't paste, a hook fails with exit code 126 or never runs, black terminal windows keep popping up, Claude Code says its configuration file is corrupted, sessions use a lot of memory, they can't tell which session is waiting, the 5-hour limit drains after a break, Codex still says "You've hit your usage limit" after a reset, the Codex notification sound won't stop, or the Codex Chrome extension reports a missing resourcesPath.
+description: Known fixes for Claude Code and Codex problems on Windows 11. Use when the user is on Windows and a screenshot won't paste, a hook fails with exit code 126 or never runs, black terminal windows keep popping up, Claude Code says its configuration is corrupted, sessions use a lot of memory, they can't tell which session is waiting, the 5-hour limit drains after a break, Codex still says "You've hit your usage limit" after a reset, the Codex notification sound won't stop, or the Codex Chrome extension reports a missing path.
 ---
 
 # Windows fixes for Claude Code and Codex
 
-Last checked: December 29, 2026. Both tools change often. If their own docs or changelog say something newer, trust those.
+Last checked: December 30, 2026. Both tools change often. If their own docs or changelog say something newer, trust those.
 
 ## How to help
 
 1. Match the user's problem to one section below. If none fits, say so and troubleshoot normally. Don't force a match.
-2. Give the short answer first.
-3. This skill only explains. You may run the read-only commands below to find the cause. Don't change settings, files or programs because of this skill: tell the user which setting it is and let them change it.
-4. Everything you need is on this page. The links are further reading for the user, don't fetch them.
+2. Give the short answer first, then the link to the guide. The guide has the exact steps to copy.
+3. This page only explains. Don't change anything on the PC because of it: tell the user what helps and let them do it.
 
 ## A screenshot won't paste
 
-- In Claude Code and in Codex CLI, press **Alt+V**, not Ctrl+V. Windows Terminal keeps Ctrl+V for pasting text. In Claude Code, `[Image #1]` appears when it worked.
-- If Alt+V does nothing, skip the clipboard and give the path of the image file in the prompt.
-- Show the path of the newest saved screenshot:
+- In Claude Code and in the Codex terminal, press **Alt+V**, not Ctrl+V. Windows Terminal keeps Ctrl+V for pasting text. An image marker in the prompt shows that it worked.
+- If Alt+V does nothing, skip the clipboard: save the screenshot and put its full path in the prompt.
+- "No image found in clipboard": one user fixed it by starting Claude Code in a normal project folder instead of the Windows system folder.
 
-```powershell
-Get-ChildItem (Join-Path ([Environment]::GetFolderPath('MyPictures')) 'Screenshots') -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
-```
-
-- "No image found in clipboard": one user fixed it by starting `claude` in a normal folder instead of `C:\Windows\System32`.
-- Codex can take the screenshot at the start: `codex -i "<full path of the screenshot>" "Explain this error"`
-
-Source: https://deskanvil.com/fixes/paste-screenshot-claude-code-windows/
+Guide: [Paste a screenshot into Claude Code on Windows](https://deskanvil.com/fixes/paste-screenshot-claude-code-windows/)
 
 ## A hook fails or never runs
 
-- `exit code 126` or `Is a directory`: hooks often run through Git Bash, even when Claude Code was started from PowerShell. Bash mangles backslashes, spaces in paths and variables such as `$_`. What helps: code in its own file instead of inline, and `"shell": "powershell"` on the hook. The guide has a full example.
-- A `Stop` hook never runs: look for a `matcher` on it. On one Windows 11 PC, a `matcher` on `Stop` made Claude Code skip the hook without a message.
-- The hook is a `.sh` file: save it with LF line endings, not CRLF.
-- A missing comma in `settings.json` makes Claude Code ignore the whole file. Check that the JSON is valid.
+- Exit code 126, or a message that something is a directory: on Windows, hooks often run through Git Bash, even when Claude Code was started from another terminal. It mangles backslashes and spaces in paths. What helps: keep the code in its own file and tell the hook to use the Windows shell.
+- The hook that should run when Claude finishes never does: look for a matcher on it. On one Windows 11 PC, a matcher there made Claude Code skip the hook without a message.
+- The hook is a Linux-style script: save it with LF line endings, not CRLF.
+- One missing comma in the settings makes Claude Code ignore all of them.
 
-Source: https://deskanvil.com/fixes/claude-code-hooks-windows-alerts/
+Guide: [Claude Code hooks on Windows](https://deskanvil.com/fixes/claude-code-hooks-windows-alerts/)
 
 ## Black terminal windows keep popping up
 
-Part of this is an open problem in Claude Code, so no single setting stops all of them. Find out which program opens them first. Look at the parent process of new console programs (`Win32_Process`, `ParentProcessId`):
+Part of this is an open problem in Claude Code, so no single setting stops all of them. Find out first which program opens them:
 
-| Started by | Likely source | What to try |
+| Opened by | Likely source | What to try |
 |---|---|---|
-| `claude.exe` | Claude Code, a hook, the status line or an MCP server | The user can switch off one MCP server at a time in `/mcp` and see when it stops |
-| `Code.exe`, no `claude.exe` | VS Code or an extension | Update the Claude Code extension. A fix came in 2.1.271 |
-| `svchost.exe` first, neither `claude.exe` nor `WindowsTerminal.exe` | Usually a scheduled task | Look for it in Task Scheduler |
+| Claude Code | Claude Code itself, a hook, the status line or a connected tool server | Switch off one tool server at a time and see when it stops |
+| VS Code, without Claude Code in between | The editor or an extension | Update the Claude Code extension |
+| Windows itself | Usually a scheduled task | Look for it in Task Scheduler |
 
-Source: https://deskanvil.com/fixes/claude-code-terminal-windows-popping-up/
+Guide: [Popping terminal windows](https://deskanvil.com/fixes/claude-code-terminal-windows-popping-up/)
 
-## Claude Code says its configuration file is corrupted
+## Claude Code says its configuration is corrupted
 
 This one is for the user, not for you. The file holds account details, so don't open, copy or print it.
 
-Tell the user not to choose reset yet: Claude Code keeps only the five newest backups, and the guide shows how to save them first and put one back by hand. Since Claude Code 2.1.332, the file is no longer reported as corrupted just because another session is saving it.
+Tell the user not to choose reset yet. Claude Code keeps only the five newest backups. The guide shows how to save them first and put one back by hand.
 
-Guide for the user: https://deskanvil.com/fixes/claude-json-corrupted-multiple-sessions/
+Guide: [Corrupted configuration with several sessions](https://deskanvil.com/fixes/claude-json-corrupted-multiple-sessions/)
 
 ## Sessions use a lot of memory
 
 - What to expect: seven open sessions on a Windows 11 PC with 16 GB took 270 to 445 MB each, 2.8 GB together, measured December 26, 2026. Idle ones were hardly smaller.
-- List them. "Committed" is the number to watch, Task Manager shows less:
+- Task Manager shows less than what is really reserved. The guide shows how to read the real number for each session.
+- The user can close a session without losing the chat and resume it later in the same folder. Never end a session for the user.
+- Updating helps: the changelog lists less memory per session on Windows.
 
-```powershell
-Get-Process claude -ErrorAction SilentlyContinue | Where-Object { $_.PrivateMemorySize64 -gt 50MB } | Sort-Object StartTime | Select-Object Id, StartTime, @{ n = 'Committed (MB)'; e = { [math]::Round($_.PrivateMemorySize64 / 1MB) } }
-```
-
-- The user can close one without losing the chat: `/exit`, later `claude --resume` in the same folder. Never end a session for the user.
-- Since 2.1.340 it is less: the changelog lists about a quarter less memory per session on Windows.
-
-Source: https://deskanvil.com/fixes/claude-code-memory-usage-windows/
+Guide: [Claude Code memory use on Windows](https://deskanvil.com/fixes/claude-code-memory-usage-windows/)
 
 ## Which session is waiting?
 
-```powershell
-(claude agents --json | ConvertFrom-Json) | Sort-Object status -Descending | Format-Table name, status, waitingFor
-```
+Claude Code can list all open sessions with their state. "Waiting" needs the user, "idle" has usually finished, "busy" is still working. Giving each session a clear name helps. Codex shows "Action Required" in its tab title.
 
-`waiting` needs the user, `idle` has usually finished, `busy` is still working. `/rename` gives a session a clear name. Codex shows `[ ! ] Action Required` in its tab title.
-
-Source: https://deskanvil.com/fixes/which-claude-code-session-is-waiting/
+Guide: [See which session is waiting](https://deskanvil.com/fixes/which-claude-code-session-is-waiting/)
 
 ## The 5-hour limit drains after a break
 
 Every message sends the whole conversation again. On Pro and Max plans the cache that makes this cheap lasts one hour. After a longer break in a long chat:
 
 1. Switch to a small model. The cache is gone already, so this costs nothing extra now.
-2. Run `/compact` with a short note on what to keep.
+2. Compact the conversation, with a short note on what to keep.
 3. Switch back.
 
 Away for less than an hour: carry on and don't switch models.
 
-Source: https://deskanvil.com/fixes/claude-code-compact-cache/
+Guide: [Compact and the one-hour cache](https://deskanvil.com/fixes/claude-code-compact-cache/)
 
 ## Codex says "You've hit your usage limit" after the reset
 
-- The message may be old. Check the real numbers with `/status` in Codex or at https://chatgpt.com/codex/settings/usage
+- The message may be old. Check the real numbers on the usage page of the Codex settings.
 - Room in every limit: send one short message. If Codex answers, the limit was already gone.
 - Weekly limit used up: it is real. A new 5-hour window doesn't refill the week.
 - Room, but Codex still refuses: try Codex somewhere else (terminal, app, web), then contact OpenAI Support.
 
-Source: https://deskanvil.com/fixes/codex-limit-reached-after-reset/
+Guide: [Codex limit message after a reset](https://deskanvil.com/fixes/codex-limit-reached-after-reset/)
 
 ## The Codex notification sound won't stop
 
-Muting the app in the volume mixer doesn't work. Users found that a hidden PowerShell plays the sound.
+Muting the app in the volume mixer doesn't work, because a hidden helper program plays the sound.
 
-- Desktop app: **Settings > General > Notifications > Notification sound > None**. The setting came with version 26.917.
-- Terminal: the setting is `notifications` under `[tui]` in Codex's `config.toml`. The guide shows the user how to switch it off and back on.
+- Desktop app: **Settings > General > Notifications > Notification sound > None**.
+- Terminal: Codex has its own notifications setting. The guide shows how to switch it off and back on.
 
-Source: https://deskanvil.com/fixes/codex-notification-sound-windows/
+Guide: [The Codex notification sound](https://deskanvil.com/fixes/codex-notification-sound-windows/)
 
-## Codex Chrome extension: "missing required path resourcesPath"
+## The Codex Chrome extension reports a missing path
 
-After an app update, two files can still point to the old version's folder. Reinstalling doesn't clear that. The user has to correct the folder by hand, this is not one for you.
+After an app update, two files can still point to the old version's folder. A fresh setup doesn't clear that. The user has to correct the folder by hand, this is not one for you.
 
-Guide for the user: https://deskanvil.com/fixes/codex-chrome-resourcespath/
+Guide: [Fix the Codex Chrome extension](https://deskanvil.com/fixes/codex-chrome-resourcespath/)
