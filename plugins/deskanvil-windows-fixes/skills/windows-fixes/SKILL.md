@@ -25,7 +25,7 @@ Get-ChildItem (Join-Path ([Environment]::GetFolderPath('MyPictures')) 'Screensho
 ```
 
 - "No image found in clipboard": one user fixed it by starting `claude` in a normal folder instead of `C:\Windows\System32`.
-- Codex can take the image at the start: `codex -i "C:\path\error.png" "Explain this error"`
+- Codex can take the screenshot at the start: `codex -i "<full path of the screenshot>" "Explain this error"`
 
 Source: https://deskanvil.com/fixes/paste-screenshot-claude-code-windows/
 
